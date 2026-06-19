@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع سيرين 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fbc5d8, #dcb5ff);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية الكارت الأساسية */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        /* صور هيلو كيتي والإيموجيات */
+        .character-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            border-radius: 15px;
+        }
+
+        /* نصوص المحادثة (الصندوق الداكن) */
+        .message-box {
+            background-color: #262626;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+            line-height: 1.4;
+        }
+
+        /* الأزرار الوردية */
+        .btn {
+            background: linear-gradient(45deg, #ff65a3, #ff8da1);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 101, 163, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* أنيميشن القلوب المتطايرة */
+        .heart {
+            position: absolute;
+            color: #ff4b82;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            bottom: -5%;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: -5%; opacity: 0; transform: translateX(0) scale(0.7); }
+            50% { opacity: 0.8; }
+            100% { bottom: 105%; opacity: 0; transform: translateX(100px) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مشغل الموسيقى المخفي -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        <!-- ملاحظة: يمكنك استبدال الرابط أعلاه برابط مباشر لملف MP3 الخاص بأغنية "يا مصر بتعمليها ازاي" لكي تعمل الأغنية المطلوبة تحديداً -->
+    </audio>
+
+    <div class="card">
+        <img id="kitty-img" class="character-img" src="https://api.iconify.design/twemoji:cat-face.svg" alt="Kitty">
+        <br>
+        <div id="text-box" class="message-box">سيرين ياروحي اني حاب نقولك حاجة 💕</div>
+        <br>
+        <button id="next-btn" class="btn" onclick="nextStep()">وشنوا هي ؟</button>
+    </div>
+
+    <script>
+        const steps = [
+            { text: "بصح راني حشمان شوي 🙈", btn: "اووو زوزي يحشم؟", img: "https://api.iconify.design/twemoji:see-no-evil-monkey.svg" },
+            { text: "نقولك ولا مانقولش ؟ 🤔", btn: "أهدر يالمهبول", img: "https://api.iconify.design/twemoji:thinking-face.svg" },
+            { text: "سووووور؟ 🥺", btn: "اييه سور ياوجه الكرومبيط", img: "https://api.iconify.design/twemoji:pleading-face.svg" },
+            { text: "ياااااوجه لفت نحبك و نحبك و نحبك ❤️✨", btn: "🤭", img: "https://api.iconify.design/twemoji:smiling-face-with-heart-eyes.svg" }
+        ];
+
+        let currentStep = 0;
+
+        function nextStep() {
+            // محاولة تشغيل الموسيقى عند أول نقرة للزر لتخطي قيود المتصفح
+            const music = document.getElementById("bg-music");
+            if (music.paused) {
+                music.play().catch(error => console.log("المتصفح يمنع التشغيل التلقائي حتى الآن:", error));
+            }
+
+            if (currentStep < steps.length) {
+                const data = steps[currentStep];
+                document.getElementById("text-box").innerText = data.text;
+                document.getElementById("next-btn").innerText = data.btn;
+                document.getElementById("kitty-img").src = data.img;
+                
+                if(data.btn === "🤭") {
+                    document.getElementById("next-btn").style.fontSize = "26px";
+                } else {
+                    document.getElementById("next-btn").style.fontSize = "16px";
+                }
+
+                currentStep++;
+            } else {
+                currentStep = 0;
+                document.getElementById("text-box").innerText = "سيرين ياروحي اني حاب نقولك حاجة 💕";
+                document.getElementById("next-btn").innerText = "وشنوا هي ؟";
+                document.getElementById("kitty-img").src = "https://api.iconify.design/twemoji:cat-face.svg";
+                document.getElementById("next-btn").style.fontSize = "16px";
+                music.currentTime = 0; // إعادة الأغنية من البداية
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
